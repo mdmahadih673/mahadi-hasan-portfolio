@@ -221,5 +221,38 @@ export const projectsData = [
     github: "https://github.com/mdmahadih673/assienment-6",
     live: "https://assienment-6.vercel.app/",
     layoutVariant: "editorial-full"
+  },
+  {
+    id: "frostfit",
+    number: "08",
+    title: "FrostFit",
+    tagline: "Technical outerwear for the wild cold",
+    category: "Full Stack Winter Wear Commerce Platform",
+    year: "2026",
+    image: "/images/project-frostfit.webp",
+    overview: "FrostFit is a winter wear storefront for discovering seasonal outerwear and managing purchases. Customers can browse products, save items, place and track orders, manage delivery details, and review delivered products. Seller tools support product listings, order handling, analytics, and payouts, while administrators manage the catalog, homepage banners, users, and platform activity.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Better Auth", "Express.js", "MongoDB", "Stripe"],
+    features: [
+      "Browse winter and summer collections with product detail pages",
+      "Customer accounts with saved products, addresses, orders, and product reviews",
+      "Seller dashboard for product listings, order management, analytics, and payouts",
+      "Admin tools for catalog moderation, homepage banners, users, and platform activity",
+      "Stripe payment integration for purchases and seller plan upgrades"
+    ],
+    challenges: [
+      "Coordinating customer, seller, and admin permissions across separate workflows",
+      "Keeping product stock, orders, reviews, and saved items consistent between the Next.js app and Express API",
+      "Handling checkout and seller payments with Stripe while persisting order and payout records in MongoDB"
+    ],
+    futurePlans: [
+      "Add automated end-to-end checks for shopping, checkout, seller tools, and admin actions",
+      "Improve product discovery with richer filters, saved search, and stock notifications",
+      "Add order updates and delivery progress notifications for customers"
+    ],
+    github: "https://github.com/mdmahadih673/frostfit",
+    backendGithub: "https://github.com/mdmahadih673/frostfit-backend",
+    live: "https://frostfit-navy.vercel.app",
+    backendLive: "https://frostfit-backend.vercel.app",
+    layoutVariant: "editorial-right"
   }
 ];
