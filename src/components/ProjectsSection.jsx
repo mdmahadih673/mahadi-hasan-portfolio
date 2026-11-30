@@ -11,11 +11,17 @@ import { GithubIcon } from './Icons';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const featuredProjectIds = ['frostfit', 'mentorlagbe'];
+
 export default function ProjectsSection({ showAll = false }) {
   const sectionRef = useRef(null);
   const headingRef = useRef(null);
   const projectsListRef = useRef(null);
-  const visibleProjects = showAll ? projectsData : projectsData.slice(0, 2);
+  const visibleProjects = showAll
+    ? projectsData
+    : featuredProjectIds
+        .map((id) => projectsData.find((project) => project.id === id))
+        .filter(Boolean);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
