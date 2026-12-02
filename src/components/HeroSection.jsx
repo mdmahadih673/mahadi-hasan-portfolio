@@ -87,7 +87,7 @@ export default function HeroSection() {
     <section id="hero" ref={sectionRef} className="relative isolate h-[100svh] w-full overflow-hidden bg-[#050505] text-[#FFFBD4]">
       <div className="pointer-events-none absolute inset-4 z-40 border border-[#FFFBD4]/20 sm:inset-7" />
 
-      <div ref={backdropRef} className="pointer-events-none absolute inset-0 z-0">
+      <div ref={backdropRef} className="pointer-events-none absolute inset-0 z-0 opacity-0">
         <Image
           src="/images/mahadi-hero-wide.png"
           alt=""
@@ -102,7 +102,7 @@ export default function HeroSection() {
         MAHADI HASAN
       </h1>
 
-      <div ref={portraitRef} className="pointer-events-none absolute inset-0 z-20">
+      <div ref={portraitRef} className="pointer-events-none absolute inset-0 z-20 opacity-0">
         <Image
           src="/images/mahadi-hero-wide-foreground.png"
           alt="Portrait of Mahadi Hasan"
@@ -115,27 +115,27 @@ export default function HeroSection() {
 
       <div className="relative z-30 mx-auto flex h-full w-full max-w-[1600px] flex-col justify-end px-7 pb-8 pt-24 sm:px-12 sm:pb-10 sm:pt-28 lg:px-20">
         <div className="relative z-30 mb-7 w-full sm:absolute sm:left-[7%] sm:top-[66%] sm:mb-0 sm:w-[min(31%,390px)] sm:-translate-y-1/2 lg:left-[8%] lg:top-[66%]">
-          <div ref={introRef}>
+          <div ref={introRef} className="opacity-0">
             <p className="mb-3 flex items-center gap-3 font-mono-code text-[10px] font-bold tracking-[0.3em] text-[#FFFBD4]/85 sm:text-xs"><span className="h-px w-7 bg-[#C61108]" /> HI, I&apos;M</p>
             <p className="font-display text-lg tracking-[0.14em] text-[#FFFBD4] sm:text-xl">MERN STACK DEVELOPER</p>
             <p className="mt-3 max-w-[360px] font-editorial text-sm leading-relaxed text-[#FFFBD4]/80 sm:text-base">I build modern, responsive web applications with clean code and thoughtful user experiences.</p>
           </div>
 
-          <div ref={detailsRef} className="mt-5 flex items-center gap-3 sm:mt-7">
+          <div ref={detailsRef} className="mt-5 flex items-center gap-3 opacity-0 sm:mt-7">
             <span className="mr-1 h-8 w-[2px] bg-[#C61108]" />
             <a href="https://github.com/mdmahadih673" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub Profile" className="flex h-9 w-9 items-center justify-center border border-[#FFFBD4]/45 text-[#FFFBD4] transition-colors hover:border-[#C61108] hover:bg-[#C61108]"><GithubIcon className="h-4 w-4" /></a>
             <a href="https://www.linkedin.com/in/md-mahadi-hasan-792ba8344/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn Profile" className="flex h-9 w-9 items-center justify-center border border-[#FFFBD4]/45 text-[#FFFBD4] transition-colors hover:border-[#C61108] hover:bg-[#C61108]"><LinkedinIcon className="h-4 w-4" /></a>
             <a href="mailto:mdmahadih673@gmail.com" aria-label="Email" title="Email Mahadi" className="flex h-9 w-9 items-center justify-center border border-[#FFFBD4]/45 text-[#FFFBD4] transition-colors hover:border-[#C61108] hover:bg-[#C61108]"><Mail className="h-4 w-4" /></a>
           </div>
 
-          <div ref={controlsRef} className="mt-6 flex flex-wrap items-center gap-2 sm:mt-8 sm:gap-3">
+          <div ref={controlsRef} className="mt-6 flex flex-wrap items-center gap-2 opacity-0 sm:mt-8 sm:gap-3">
             <a href="#works" className="inline-flex items-center gap-2 bg-[#C61108] px-4 py-3 font-mono-code text-[10px] font-bold tracking-[0.09em] text-white transition-colors hover:bg-[#FFFBD4] hover:text-black sm:text-xs">VIEW MY WORK <ArrowUpRight className="h-3.5 w-3.5" /></a>
             <a href="#contact" className="inline-flex items-center gap-2 border border-[#FFFBD4]/60 px-4 py-3 font-mono-code text-[10px] font-bold tracking-[0.09em] text-[#FFFBD4] transition-colors hover:border-[#C61108] hover:bg-[#C61108] sm:text-xs">CONTACT ME <ArrowDown className="h-3.5 w-3.5" /></a>
             <a href="/Mahadi_Hasan_MERN_Resume.pdf" download="Mahadi_Hasan_MERN_Resume.pdf" aria-label="Download CV" title="Download CV" className="inline-flex h-11 w-11 items-center justify-center border border-[#FFFBD4]/45 text-[#FFFBD4] transition-colors hover:border-[#C61108] hover:bg-[#C61108]"><Download className="h-4 w-4" /></a>
           </div>
         </div>
 
-        <div ref={footerRef} className="pointer-events-none absolute bottom-8 left-7 z-30 hidden font-mono-code text-[9px] font-semibold tracking-[0.2em] text-[#FFFBD4]/65 sm:left-12 sm:block lg:left-20">DESIGN · DEVELOPMENT · EXPERIENCE</div>
+        <div ref={footerRef} className="pointer-events-none absolute bottom-8 left-7 z-30 hidden font-mono-code text-[9px] font-semibold tracking-[0.2em] text-[#FFFBD4]/65 opacity-0 sm:left-12 sm:block lg:left-20">DESIGN · DEVELOPMENT · EXPERIENCE</div>
         <a href="#about" aria-label="Scroll to About" className="absolute bottom-8 right-8 z-30 hidden flex-col items-center gap-2 font-mono-code text-[9px] font-semibold tracking-[0.2em] text-[#FFFBD4]/80 sm:flex lg:right-16"><span>SCROLL</span><span className="h-8 w-px bg-[#FFFBD4]/70" /><ArrowDown className="h-3 w-3" /></a>
       </div>
     </section>
