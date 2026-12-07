@@ -18,7 +18,7 @@ export default function ProjectsSection({ showAll = false }) {
   const headingRef = useRef(null);
   const projectsListRef = useRef(null);
   const visibleProjects = showAll
-    ? projectsData
+    ? [...projectsData].reverse()
     : featuredProjectIds
         .map((id) => projectsData.find((project) => project.id === id))
         .filter(Boolean);
@@ -82,6 +82,89 @@ export default function ProjectsSection({ showAll = false }) {
 
     return () => ctx.revert();
   }, []);
+
+  if (showAll) {
+    return (
+      <section
+        id="works"
+        ref={sectionRef}
+        className="min-h-screen border-t border-[#1F1F1F] bg-black px-5 py-24 text-[#FFFBD4] selection:bg-[#A90E02] selection:text-[#FFFBD4] sm:px-8 md:px-12 md:py-28"
+      >
+        <div className="mx-auto max-w-[1440px]">
+          <div ref={headingRef} className="mb-10 flex flex-wrap items-end justify-between gap-6 border-b border-[#262626] pb-7 md:mb-12">
+            <div>
+              <p className="mb-3 flex items-center gap-3 font-mono-code text-xs font-bold uppercase tracking-widest text-[#A90E02]">
+                <span className="h-[2px] w-8 bg-[#A90E02]" /> 09 / PROJECTS
+              </p>
+              <h1 className="font-display text-5xl uppercase leading-none tracking-tight text-[#FFFBD4] sm:text-6xl md:text-7xl">
+                All projects
+              </h1>
+              <p className="mt-3 max-w-xl font-editorial text-sm leading-relaxed text-[#A8A8A8] md:text-base">
+                A selection of web applications, from appointment booking to commerce and travel.
+              </p>
+            </div>
+            <span className="font-mono-code text-xs uppercase tracking-wider text-[#A8A8A8]">
+              {String(visibleProjects.length).padStart(2, '0')} projects
+            </span>
+          </div>
+
+          <div ref={projectsListRef} className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {visibleProjects.map((project, index) => (
+              <article key={project.id} className="group flex min-w-0 flex-col border border-[#262626] bg-[#080808] transition-colors duration-300 hover:border-[#55504A] motion-reduce:transition-none">
+                <Link href={`/projects/${project.id}`} aria-label={`View ${project.title} project details`} className="project-img-wrap relative block aspect-[16/10] overflow-hidden border-b border-[#262626] bg-[#101010] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#FFFBD4]">
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} project cover`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1279px) 50vw, 25vw"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025] motion-reduce:transition-none"
+                  />
+                  <span className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] truncate border border-white/20 bg-black/75 px-2 py-1 font-mono-code text-[10px] uppercase tracking-wider text-[#FFFBD4]">
+                    {project.category}
+                  </span>
+                </Link>
+
+                <div className="flex flex-1 flex-col p-4">
+                  <p className="mb-2 font-mono-code text-[10px] uppercase tracking-widest text-[#A8A8A8]">
+                    {project.number} <span className="px-1 text-[#A90E02]">/</span> {project.year}
+                  </p>
+                  <h2 className="font-display text-2xl uppercase leading-none tracking-wide text-[#FFFBD4]">
+                    {project.title}
+                  </h2>
+                  <p className="mt-2 line-clamp-2 min-h-10 font-editorial text-sm leading-5 text-[#A8A8A8]">
+                    {project.tagline}
+                  </p>
+
+                  <div className="mt-4 flex min-h-6 flex-wrap gap-1.5">
+                    {project.technologies.slice(0, 3).map((technology) => (
+                      <span key={technology} className="border border-[#262626] px-2 py-1 font-mono-code text-[9px] uppercase tracking-wide text-[#C8C8C8]">
+                        {technology}
+                      </span>
+                    ))}
+                    {project.technologies.length > 3 && (
+                      <span className="px-1 py-1 font-mono-code text-[9px] text-[#A8A8A8]">
+                        +{project.technologies.length - 3}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#262626] pt-4 mt-5">
+                    <Link href={`/projects/${project.id}`} className="inline-flex items-center gap-2 font-mono-code text-[10px] font-bold uppercase tracking-wider text-[#FFFBD4] transition-colors hover:text-[#C61108] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFFBD4]">
+                      Details <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <a href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} live site`} className="inline-flex items-center gap-1.5 font-mono-code text-[10px] uppercase tracking-wider text-[#A8A8A8] transition-colors hover:text-[#FFFBD4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFFBD4]">
+                      Live <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section

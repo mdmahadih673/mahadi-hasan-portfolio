@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { projectsData } from '@/data/projects';
 
@@ -18,7 +19,25 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function ProjectDetailsPage({ params }) {
+export default function ProjectDetailsPage({ params }) {
+  return (
+    <Suspense fallback={<ProjectDetailsFallback />}>
+      <ProjectDetailsContent params={params} />
+    </Suspense>
+  );
+}
+
+function ProjectDetailsFallback() {
+  return (
+    <main className="min-h-screen bg-black px-6 pb-24 pt-32 text-[#FFFBD4] md:px-12 md:pt-40" aria-busy="true">
+      <article className="mx-auto max-w-6xl">
+        <p role="status" className="font-mono-code text-xs uppercase tracking-widest text-[#A8A8A8]">Loading project details…</p>
+      </article>
+    </main>
+  );
+}
+
+async function ProjectDetailsContent({ params }) {
   const { id } = await params;
   const project = projectsData.find((item) => item.id === id);
 
@@ -27,7 +46,7 @@ export default async function ProjectDetailsPage({ params }) {
   return (
     <main className="min-h-screen bg-black px-6 pb-24 pt-32 text-[#FFFBD4] md:px-12 md:pt-40">
       <article className="mx-auto max-w-6xl">
-        <Link href="/#works" className="mb-10 inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-widest text-[#A8A8A8] transition-colors hover:text-[#FFFBD4]">
+        <Link href="/projects" className="mb-10 inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-widest text-[#A8A8A8] transition-colors hover:text-[#FFFBD4]">
           <ArrowLeft className="h-4 w-4" /> Back to projects
         </Link>
 

@@ -254,5 +254,38 @@ export const projectsData = [
     live: "https://frostfit-navy.vercel.app",
     backendLive: "https://frostfit-backend.vercel.app",
     layoutVariant: "editorial-right"
+  },
+  {
+    id: "doctor-tracker",
+    number: "09",
+    title: "Doctor Tracker",
+    tagline: "Better care, one appointment at a time",
+    category: "Healthcare Appointment Platform",
+    year: "2026",
+    image: "/images/project-doctor-tracker.svg",
+    overview: "Doctor Tracker is a care coordination portal where doctors publish appointment times, patients book and manage visits, and administrators manage accounts, care team assignments, and appointment approvals. Role aware dashboards keep doctor and patient workspaces separate, with paginated directories and database backed analytics for administrators.",
+    technologies: ["Next.js", "React", "TypeScript", "Better Auth", "Express.js", "MongoDB"],
+    features: [
+      "Email and Google sign in with Patient, Doctor, and Admin roles",
+      "Doctor directory and profile management, including specialization and hospital",
+      "Publish appointment times, review booking requests, and track approval status",
+      "Patient booking history, booking codes, and doctor assignment management",
+      "Admin directories with search, filters, pagination, and appointment analytics"
+    ],
+    challenges: [
+      "Sharing Better Auth sessions between the Next.js client and standalone Express API while enforcing role checks",
+      "Keeping appointment availability, booking requests, and approval status consistent across patient and doctor workflows",
+      "Separating ongoing doctor patient assignments from appointment records and history"
+    ],
+    futurePlans: [
+      "Add automated end to end checks for sign in, appointment publishing, booking, and approval flows",
+      "Improve appointment discovery with clearer availability filters and schedule views",
+      "Add timely notifications when an appointment request is approved or rejected"
+    ],
+    github: "https://github.com/mdmahadih673/doctor-tracker-client",
+    backendGithub: "https://github.com/mdmahadih673/doctor-tracker-server",
+    live: "https://doctor-tracker-client-eight.vercel.app",
+    backendLive: "https://doctor-tracker-server-plum-ten.vercel.app",
+    layoutVariant: "editorial-left"
   }
 ];
